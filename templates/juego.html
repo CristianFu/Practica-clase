@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Juego del Tesoro</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background: linear-gradient(135deg,#1e3c72,#2a5298);
+    color:white;
+    text-align:center;
+}
+
+h1{
+    margin-top:20px;
+}
+
+.tablero{
+    display:grid;
+    grid-template-columns: repeat(6,80px);
+    gap:10px;
+    justify-content:center;
+    margin-top:40px;
+}
+
+.casilla{
+    width:80px;
+    height:80px;
+    background:#3498db;
+    border-radius:10px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.casilla:hover{
+    transform:scale(1.1);
+}
+
+.visitado{
+    background:#95a5a6;
+}
+
+.tesoro{
+    background:#f1c40f;
+    color:black;
+}
+
+.trampa{
+    background:#e74c3c;
+}
+
+#mensaje{
+    margin-top:20px;
+    font-size:24px;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>🏴‍☠️ Encuentra el Tesoro</h1>
+<p>Cuidado con las trampas 💣</p>
+
+<div class="tablero" id="tablero"></div>
+
+<h2 id="mensaje"></h2>
+
+<script>
+
+const tamaño = 36
+const trampasCantidad = 5
+
+const tablero = document.getElementById("tablero")
+const mensaje = document.getElementById("mensaje")
+
+let tesoro = Math.floor(Math.random()*tamaño)
+
+let trampas = []
+
+while(trampas.length < trampasCantidad){
+
+    let t = Math.floor(Math.random()*tamaño)
+
+    if(t != tesoro && !trampas.includes(t)){
+        trampas.push(t)
+    }
+
+}
+
+for(let i=0;i<tamaño;i++){
+
+    let casilla = document.createElement("div")
+    casilla.classList.add("casilla")
+    casilla.dataset.id = i
+
+    casilla.addEventListener("click",function(){
+
+        if(casilla.classList.contains("visitado")) return
+
+        if(i == tesoro){
+
+            casilla.classList.add("tesoro")
+            casilla.innerHTML="💎"
+
+            mensaje.innerHTML="🎉 ¡Encontraste el tesoro!"
+
+            terminarJuego()
+
+        }
+
+        else if(trampas.includes(i)){
+
+            casilla.classList.add("trampa")
+            casilla.innerHTML="💣"
+
+            mensaje.innerHTML="💥 Caíste en una trampa"
+
+            terminarJuego()
+
+        }
+
+        else{
+
+            casilla.classList.add("visitado")
+            casilla.innerHTML="✔"
+
+        }
+
+    })
+
+    tablero.appendChild(casilla)
+
+}
+
+function terminarJuego(){
+
+    let casillas = document.querySelectorAll(".casilla")
+
+    casillas.forEach((c,index)=>{
+
+        if(index == tesoro){
+            c.innerHTML="💎"
+            c.classList.add("tesoro")
+        }
+
+        if(trampas.includes(index)){
+            c.innerHTML="💣"
+            c.classList.add("trampa")
+        }
+
+    })
+
+}
+
+</script>
+
+</body>
+</html>
